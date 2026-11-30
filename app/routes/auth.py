@@ -5,7 +5,7 @@ Usa Supabase Auth como proveedor de identidad.
 from fastapi import APIRouter, HTTPException, Header
 from pydantic import BaseModel, EmailStr
 from typing import Optional
-from app.db.supabase_client import supabase
+from app.db.supabase_client import supabase, supabase_auth
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
@@ -64,7 +64,7 @@ def _get_token(authorization: str = "") -> str:
 async def register(data: RegisterRequest) -> AuthResponse:
     """Registro con email y password. Crea perfil automáticamente via trigger."""
     try:
-        res = supabase.auth.sign_up({
+        res = supabase_auth.auth.sign_up({
             "email"   : data.email,
             "password": data.password,
             "options" : {"data": {"full_name": data.full_name}},
@@ -98,7 +98,7 @@ async def register(data: RegisterRequest) -> AuthResponse:
 async def login(data: LoginRequest) -> AuthResponse:
     """Login con email y password."""
     try:
-        res = supabase.auth.sign_in_with_password({
+        res = supabase_auth.auth.sign_in_with_password({
             "email"   : data.email,
             "password": data.password,
         })
@@ -149,7 +149,7 @@ async def logout(authorization: str = Header(default="")):
 async def refresh_token(refresh_token: str) -> AuthResponse:
     """Renueva el access_token usando el refresh_token."""
     try:
-        res = supabase.auth.refresh_session(refresh_token)
+        res = supabase_auth.auth.refresh_session(refresh_token)
         if not res.session:
             raise HTTPException(status_code=401, detail="Refresh token inválido")
         return AuthResponse(
@@ -235,7 +235,7 @@ async def update_profile(
 async def reset_password(email: str) -> dict:
     """Envía email para resetear contraseña."""
     try:
-        supabase.auth.reset_password_email(email)
+        supabase_auth.auth.reset_password_email(email)
         return {"success": True, "message": "Email de recuperación enviado"}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

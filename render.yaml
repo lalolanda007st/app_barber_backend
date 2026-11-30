@@ -1,0 +1,12 @@
+# Blueprint de Render (plan gratis). En Render: New > Blueprint > este repositorio.
+services:
+  - type: web
+    name: barbervision-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false

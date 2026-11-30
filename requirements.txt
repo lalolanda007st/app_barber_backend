@@ -10,20 +10,20 @@
 #   source venv/bin/activate      # Windows: venv\Scripts\activate
 #   pip install -r requirements.txt
 
-fastapi>=0.111.0
-uvicorn[standard]>=0.30.0
-python-multipart>=0.0.9
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34
 
 # MediaPipe Tasks API (nueva — reemplaza mp.solutions)
-mediapipe>=0.10.14
+mediapipe==1.2.3
 
 # Visión
-opencv-python>=4.10.0
-Pillow>=10.3.0
-numpy>=1.26.0
+opencv-python==5.1.0.95
+Pillow==13.0.0
+numpy==2.5.5
 
 
-supabase 
-python-dotenv
+supabase==2.34.1
+python-dotenv==1.2.4
 
-email-validator
+email-validator==2.4.0

@@ -45,3 +45,9 @@ if not SUPABASE_URL or not SUPABASE_KEY:
 # Este objeto es el punto de entrada para todas las operaciones con la base de datos:
 # SELECT, INSERT, UPDATE, DELETE, llamadas a funciones RPC, storage, etc.
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+
+# Cliente separado SOLO para login/registro/refresh/reset.
+# supabase-py cambia el token del cliente al usuario que inicia sesión; si se
+# usara el mismo cliente, todas las consultas siguientes del servidor correrían
+# con la sesión del último usuario que hizo login (y RLS las bloquearía).
+supabase_auth: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
